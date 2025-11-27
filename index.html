@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajan Kim?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen">
+            <h1>🕵️ Ajan Kim?</h1>
+            <input type="text" id="username" placeholder="Adını yaz...">
+            <button onclick="login()">Oyuna Gir</button>
+            <div id="lobby">
+                <h3>Bekleyen Oyuncular:</h3>
+                <ul id="player-list"></ul>
+                <div id="host-controls">
+                    <label>Tur Sayısı: <input type="number" id="round-count" value="3" min="1" max="10"></label>
+                    <button onclick="startGame()">Oyunu Başlat</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div class="info-bar">
+                <span id="role-display">Rolün: ...</span>
+                <span id="word-display">Kelime: ...</span>
+            </div>
+            
+            <div class="game-area">
+                <div id="clue-history">
+                    </div>
+                
+                <div id="turn-controls" class="hidden">
+                    <h3>Sıra Sende!</h3>
+                    <input type="text" id="clue-input" placeholder="İpucu ver...">
+                    <button onclick="sendClue()">Gönder</button>
+                </div>
+                
+                <div id="waiting-msg">Sıra diğer oyuncuda...</div>
+            </div>
+        </div>
+
+        <div id="voting-screen" class="hidden">
+            <h2>Oylama Zamanı! Ajan Kim?</h2>
+            <div id="vote-buttons"></div>
+        </div>
+
+        <div id="spy-guess-screen" class="hidden">
+            <h2>Yakalandın! Kazanmak için gizli kelimeyi tahmin et:</h2>
+            <input type="text" id="spy-guess-input">
+            <button onclick="submitSpyGuess()">Tahmin Et</button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2 id="winner-text"></h2>
+            <p>Gizli Kelime: <b id="reveal-word"></b> | Ajan: <b id="reveal-spy"></b></p>
+            <h3>Puan Durumu</h3>
+            <ul id="score-board"></ul>
+            <button onclick="location.reload()">Yeni Oyun</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
